@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body id="bodyID">
+    <input id="in" type="text">
+    <button onclick="save()">Saqlash</button>
+    <script>
+        function save() {
+            let inputMatni = document.getElementById('in').value
+
+            let button = document.createElement('button')
+            button.textContent = 'Delete'
+            button.addEventListener('click', () => {
+                h1.remove()
+            })
+
+
+            let show = document.createElement('button')
+            show.textContent = 'Show'
+            show.addEventListener('click', () => {
+                localStorage.setItem('in', inputMatni)
+                location.href = '21.2.html'
+            })
+
+            let h1 = document.createElement('h1')
+            h1.textContent = inputMatni
+            h1.appendChild(button)
+            h1.appendChild(show)
+
+
+            let body = document.getElementById('bodyID')
+            body.appendChild(h1)
+        }
+    </script>
+</body>
+
+
+</html>
